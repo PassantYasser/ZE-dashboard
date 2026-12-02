@@ -124,7 +124,6 @@ function BoxPage() {
           <div className='absolute -bottom-6 -left-6 w-20 h-20 bg-violet-500/5 rounded-3px blur-xl pointer-events-none group-hover:scale-150 transition-transform duration-500'></div>
         </motion.div>
       
-
       </main>
       
     </>
