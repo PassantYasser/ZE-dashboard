@@ -42,7 +42,7 @@ function BoxPage() {
           </div>
           <div className='mt-4 '>
             <p className='text-slate-900 text-lg  font-medium tracking-tight'>
-              2 {t('pound')}
+              2 {t('Reservations')}
             </p>
           </div>
           <div className='absolute -bottom-6 -left-6 w-20 h-20 bg-red-500/5 rounded-3px blur-xl pointer-events-none group-hover:scale-150 transition-transform duration-500'></div>
@@ -92,7 +92,7 @@ function BoxPage() {
           </div>
           <div className='mt-4 '>
             <p className='text-slate-900 text-lg font-medium tracking-tight'>
-              2
+              2 {t('Waiting')}
             </p>
           </div>
           <div className='absolute -bottom-6 -left-6 w-20 h-20 bg-amber-500/5 rounded-3px blur-xl pointer-events-none group-hover:scale-150 transition-transform duration-500'></div>
@@ -118,7 +118,7 @@ function BoxPage() {
 
           <div className='mt-4 '>
             <p className='text-slate-900 text-lg font-medium tracking-tight flex items-center gap-1.5'>
-              2
+              2 {t('Customers')}
             </p>
           </div>
           <div className='absolute -bottom-6 -left-6 w-20 h-20 bg-violet-500/5 rounded-3px blur-xl pointer-events-none group-hover:scale-150 transition-transform duration-500'></div>
