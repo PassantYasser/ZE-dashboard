@@ -36,12 +36,12 @@ function BoxPage() {
             <div className='w-12 h-12 flex justify-center items-center bg-[#FDF7E8] rounded-3px group-hover:scale-110 group-hover:bg-amber-100/80 transition-all duration-300 shadow-xs'>
               <img src="/images/icons/clock_orange.svg" alt="" className='w-6 h-6 transition-transform duration-300 group-hover:rotate-3' />
             </div>
-            <p className='text-slate-600 font-medium text-sm lg1:text-base group-hover:text-slate-900 transition-colors'>
+            <p className='text-[#4B5565] font-medium text-sm lg1:text-base group-hover:text-slate-900 transition-colors'>
               {t("Pending procedures")}
             </p>
           </div>
           <div className='mt-4 '>
-            <p className='text-slate-900 text-lg  font-medium tracking-tight'>
+            <p className='text-[#364152] text-lg  font-medium tracking-tight'>
               2 {t('Reservations')}
             </p>
           </div>
@@ -61,13 +61,13 @@ function BoxPage() {
             <div className='w-12 h-12 flex justify-center items-center bg-[#F9F5E8]  rounded-3px group-hover:scale-110 group-hover:bg-yellow-100/80 transition-all duration-300 shadow-xs'>
               <img src="/images/icons/save-money-dollar-Yellow.svg" alt="" className='w-6 h-6 transition-transform duration-300 group-hover:rotate-3' />
             </div>
-            <p className='text-slate-600 font-medium text-sm lg1:text-base group-hover:text-slate-900 transition-colors'>
+            <p className='text-[#4B5565] font-medium text-sm lg1:text-base group-hover:text-slate-900 transition-colors'>
               {t("Today's revenue")}
             </p>
           </div>
           <div className='mt-4'>
-            <p className='text-slate-900 text-lg font-medium tracking-tight'>
-              2
+            <p className='text-[#364152] text-lg font-medium tracking-tight'>
+              2 {t('EGP')}
             </p>
           </div>
           <div className='absolute -bottom-6 -left-6 w-20 h-20 bg-emerald-500/5 rounded-3px blur-xl pointer-events-none group-hover:scale-150 transition-transform duration-500'></div>
@@ -86,12 +86,12 @@ function BoxPage() {
             <div className='w-12 h-12 flex justify-center items-center bg-[#EDE7FD]  rounded-3px group-hover:scale-110 group-hover:bg-violet-100/80 transition-all duration-300 shadow-xs'>
               <img src="/images/icons/user-group_blue.svg" alt="" className='w-6 h-6 transition-transform duration-300 group-hover:rotate-3' />
             </div>
-            <p className='text-slate-600 font-medium text-sm lg1:text-base group-hover:text-slate-900 transition-colors'>
+            <p className='text-[#4B5565] font-medium text-sm lg1:text-base group-hover:text-slate-900 transition-colors'>
               {t('Direct waiting list')}
             </p>
           </div>
           <div className='mt-4 '>
-            <p className='text-slate-900 text-lg font-medium tracking-tight'>
+            <p className='text-[#364152] text-lg font-medium tracking-tight'>
               2 {t('Waiting')}
             </p>
           </div>
@@ -111,13 +111,13 @@ function BoxPage() {
             <div className='w-12 h-12 flex justify-center items-center bg-[#E2FFF9]  rounded-3px group-hover:scale-110 group-hover:bg-green-100/80 transition-all duration-300 shadow-xs'>
               <img src="/images/icons/true_circle.svg" alt="" className='w-6 h-6 transition-transform duration-300 group-hover:rotate-3' />
             </div>
-            <p className='text-slate-600 font-medium text-sm lg1:text-base group-hover:text-slate-900 transition-colors'>
+            <p className='text-[#4B5565] font-medium text-sm lg1:text-base group-hover:text-slate-900 transition-colors'>
               {t('The service is now available')}
             </p>
           </div>
 
           <div className='mt-4 '>
-            <p className='text-slate-900 text-lg font-medium tracking-tight flex items-center gap-1.5'>
+            <p className='text-[#364152] text-lg font-medium tracking-tight flex items-center gap-1.5'>
               2 {t('Customers')}
             </p>
           </div>
