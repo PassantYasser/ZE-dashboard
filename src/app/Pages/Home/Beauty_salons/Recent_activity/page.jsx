@@ -18,7 +18,7 @@ function Recent_activityPage() {
             <p className='text-[#4B5565] text-sm font-medium'>طلبت لينا الحارثي جلسة علاج الوجه بالذهب عيار 24 قيراطًا في تمام الساعة 14:30. الموعد النهائي للتأكيد ساري المفعول.</p>
           </div>
           <button className='cursor-pointer'>
-            <img src="/images/icons/arrowyellowOnly.svg" alt="" />
+            <img src="/images/icons/arrow_grey_left.svg" alt="" />
           </button>
         </div>
 
