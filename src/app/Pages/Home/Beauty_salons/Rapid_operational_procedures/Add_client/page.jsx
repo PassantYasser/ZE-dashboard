@@ -3,6 +3,7 @@ import MainLayout from '@/app/Components/MainLayout/MainLayout'
 import React, { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next';
 import Add_customer from './Dialog/Add_customer';
+import Add_service from './Dialog/Add_service';
 
 function Add_clientPage() {
   const { t } = useTranslation();
@@ -17,15 +18,13 @@ function Add_clientPage() {
     const [open2, setOpen2] = useState(false);
     const [selected2, setSelected2] = useState(null);
     const [searchValue2, setSearchValue2] = useState("");
-    const dropdownRef2 = useRef(null);
-    const optionServices2 = ["1", "2"];
+
 
     const [openAddCustomer, setOpenAddCustomer] = useState(false);
   
     useEffect(() => {
       const handleClickOutside = (event) => {
         if (dropdownRef1.current &&  !dropdownRef1.current.contains(event.target)) {setOpen1(false);}
-        if (dropdownRef2.current &&  !dropdownRef2.current.contains(event.target)) {setOpen2(false);}
       };
       document.addEventListener("mousedown", handleClickOutside);
       return () => {
@@ -37,9 +36,7 @@ function Add_clientPage() {
       opt.toLowerCase().includes(searchValue1.toLowerCase())
     );
   
-    const filteredOptions2 = optionServices2.filter((opt) =>
-      opt.toLowerCase().includes(searchValue2.toLowerCase())
-    );
+
   
   return (
     <MainLayout>
@@ -47,7 +44,7 @@ function Add_clientPage() {
 
       <main className='border border-[#E6E6E6] p-8 rounded-3px mt-6'>
         <section className='grid grid-cols-2 gap-4'>
-          {/*  */}
+          {/* customer */}
           <div ref={dropdownRef1} className="relative">
             <label className="text-[#28292A] text-sm font-medium block mb-2"> {t("The customer chose")} </label>
 
@@ -118,7 +115,7 @@ function Add_clientPage() {
           </div>
           
           {/* Choose the service and expert */}
-          <div ref={dropdownRef2} className="relative">
+          <div  className="relative">
             <label className="text-[#28292A] text-sm font-medium block mb-2"> {t("Choose the service and expert")} </label>
 
             <div className="relative flex items-center">
@@ -146,31 +143,7 @@ function Add_clientPage() {
 
             </div>
 
-            {open2 && (
-              <ul className="absolute top-full left-0 w-full bg-white border border-[#CDD5DF] rounded-3px shadow-md z-50 max-h-48 overflow-y-auto">
-
-                {filteredOptions.length > 0 ? (
-                  filteredOptions.map((opt) => (
-                    <li
-                      key={opt}
-                      onClick={() => {
-                        setSelected2(opt);
-                        setSearchValue2("");
-                        setOpen2(false);
-                      }}
-                      className="p-3 hover:bg-[#F5F5F5] cursor-pointer"
-                    >
-                      {opt}
-                    </li>
-                  ))
-                ) : (
-                  <li className="p-3 text-gray-400">
-                    No results found
-                  </li>
-                )}
-
-              </ul>
-            )}
+          
 
           </div>
 
@@ -179,6 +152,7 @@ function Add_clientPage() {
       </main>
 
       <Add_customer open={openAddCustomer} setOpen={setOpenAddCustomer} />
+      <Add_service open ={open2} setOpen={setOpen2} />
 
     </MainLayout>
   )
