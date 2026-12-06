@@ -1946,7 +1946,9 @@
   "kilo":"kilo",
   "distance":"distance",
   "Service booking":"Service booking",
-  
+  "Add a client without prior booking":"Add a client without prior booking",
+  "Choose the service and expert":"Choose the service and expert",
+  "Add client":"Add client",
   
   
   "":""
