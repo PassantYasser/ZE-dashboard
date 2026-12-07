@@ -1,8 +1,12 @@
-import React from 'react'
+import React, { useState } from 'react'
 import { useTranslation } from 'react-i18next';
+import DetailsPage from './Details/page';
+import { fabClasses } from '@mui/material';
 
 function Cards() {
   const {t} = useTranslation();
+
+  const [open , setOpen] = useState(false)
   
   const btnStatus = (status) =>{
     switch (status){
@@ -30,7 +34,7 @@ function Cards() {
       case 'a' : 
         return (
           <div className='w-full'>
-            <button className='border border-[#7F7F7F66] text-[#7F7F7F66] text-sm font-medium w-full h-10 rounded-3px cursor-pointer'>{t('the details')}</button>
+            <button onClick={()=>setOpen('true')} className='border border-[#7F7F7F66] text-[#7F7F7F66] text-sm font-medium w-full h-10 rounded-3px cursor-pointer'>{t('the details')}</button>
           </div>
         )
       case 'p' : 
@@ -71,12 +75,15 @@ function Cards() {
           </div>
 
           {/* btn */}
-          {btnStatus('p')}
+          {btnStatus('a')}
 
           
         </section>
 
       </main>
+
+
+      <DetailsPage  open={open} setOpen={setOpen}/>
       
     </>
   )
