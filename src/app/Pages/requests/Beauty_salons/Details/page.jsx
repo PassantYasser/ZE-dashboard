@@ -5,6 +5,7 @@ import BasicInfoPage from './BasicInfo/page'
 import CustomerPage from './Customer/page'
 import AddressPage from './Address/page'
 import ServicesPage from './Services/page'
+import PaymentDetailsPage from './PaymentDetails/page'
 
 function DetailsPage({open , setOpen}) {
   const {t} = useTranslation()
@@ -43,6 +44,9 @@ function DetailsPage({open , setOpen}) {
           <CustomerPage />
           <ServicesPage />
           <AddressPage />
+          <PaymentDetailsPage />
+
+          
 
           
 
