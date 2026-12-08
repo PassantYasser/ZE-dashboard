@@ -46,7 +46,20 @@ function DetailsPage({open , setOpen}) {
           <AddressPage />
           <PaymentDetailsPage />
 
-          
+
+
+          <section  className='flex gap-3 w-[60%]' >
+            <button 
+              className='bg-primary text-white font-medium h-14 w-full cursor-pointer rounded-3px transition-colors duration-200 flex items-center justify-center'
+            >
+              {t('approval')}
+            </button>
+            <button 
+              className='border border-[#B42318] text-[#B42318] font-medium h-14 w-full cursor-pointer rounded-3px transition-colors duration-200 flex items-center justify-center'
+            >
+              {t('to reject')}
+            </button>
+          </section>
 
           
 
