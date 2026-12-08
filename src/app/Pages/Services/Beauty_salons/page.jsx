@@ -1,11 +1,17 @@
+'use client'
 import MainLayout from '@/app/Components/MainLayout/MainLayout'
 import React from 'react'
 import TitleOfService from './TitleOfService'
+import Filter from './Filter'
 
 function Beauty_salonsPage() {
   return (
     <MainLayout>
-      <TitleOfService />
+
+      <div className='flex flex-col gap-6'>
+        <TitleOfService />
+        <Filter />
+      </div>
       
     </MainLayout>
   )
