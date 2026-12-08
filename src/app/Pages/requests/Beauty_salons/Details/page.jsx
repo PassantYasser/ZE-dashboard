@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next'
 import BasicInfoPage from './BasicInfo/page'
 import CustomerPage from './Customer/page'
 import AddressPage from './Address/page'
+import ServicesPage from './Services/page'
 
 function DetailsPage({open , setOpen}) {
   const {t} = useTranslation()
@@ -40,6 +41,7 @@ function DetailsPage({open , setOpen}) {
 
           <BasicInfoPage />
           <CustomerPage />
+          <ServicesPage />
           <AddressPage />
 
           
