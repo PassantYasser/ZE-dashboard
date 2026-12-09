@@ -1971,6 +1971,16 @@
   "Branch Services Directory":"دليل خدمات الفرع",
   "Packages, prices, and number of sessions":"الباقات الاسعار وعدد الجلسات",
   "Add service":"اضافة خدمة",
+  "Adding a new service":"إضافة خدمة جديدة",
+  "Choose a service approved from the unified Zetem services directory.":"اختيار خدمة معتمدة من دليل خدمات زيتيم الموحد",
+  "The names and classifications of services are standardized and officially approved on the Zetim platform to ensure the quality of the search.":"أسماء وتصنيفات الخدمات موحدة ومعتمدة رسمياً على منصة زيتيم لضمان جودة البحث.",
+  "Choose from the unified guide":"اختر من الدليل الموحد",
+  "Service image":"صورة الخدمة",
+  "Enter service description":"أدخل وصف الخدمة",
+  "Staff selection":"اختيار الموظفين",
+  "Service price":"سعر الخدمة ",
+  "Service duration (in minutes)":"مدة الخدمة (بالدقائق)",
+  "It can be served at home":"يمكن تقديمها في المنزل",
   
   
 

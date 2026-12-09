@@ -32,7 +32,7 @@ function Card() {
 
             <button
               onClick={() => setIsSelected(!isSelected)}
-              className={`border w-fit py-1 px-2 rounded-full transition-all duration-200 ${
+              className={`border w-fit py-1 px-2 rounded-full transition-all duration-200 cursor-pointer ${
                 isSelected
                   ? 'border-[#F79009] bg-[#FFFAEB] text-[#DC6803]'
                   : 'border-[#9E9E9E] bg-[#F0F0F0] text-[#8E8E8E]'
