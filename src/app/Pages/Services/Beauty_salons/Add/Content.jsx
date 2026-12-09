@@ -35,7 +35,8 @@ function Content() {
 
 
   const inputClassName = "w-4 h-4 appearance-none border border-gray-300 rounded-3px bg-white cursor-pointer relative checked:bg-[var(--color-primary)] checked:border-[var(--color-primary)] after:absolute after:hidden checked:after:block checked:after:content-['✓'] checked:after:text-white checked:after:text-xs checked:after:font-bold checked:after:top-1/2 checked:after:left-1/2 checked:after:-translate-x-1/2 checked:after:-translate-y-1/2";
-  
+  const inputClassName2 = "w-5 h-5 appearance-none border border-gray-300 rounded-3px bg-white cursor-pointer relative checked:bg-[var(--color-primary)] checked:border-[var(--color-primary)] after:absolute after:hidden checked:after:block checked:after:content-['✓'] checked:after:text-white checked:after:text-xs checked:after:font-bold checked:after:top-1/2 checked:after:left-1/2 checked:after:-translate-x-1/2 checked:after:-translate-y-1/2";
+
   
   return (
     <main className='flex flex-col gap-4'>
@@ -226,6 +227,34 @@ function Content() {
       </div>
 
       {/*  */}
+      <section className='border border-[#C8C8C8] p-3 rounded-3px'>
+        <input 
+          type="text" 
+          className='border border-[#C8C8C8] bg-white px-2 h-8 w-full rounded-3px placeholder:text-xs' 
+          placeholder={t('Search')}
+        />
+
+        <header className='flex justify-between mt-2'>
+          <h1 className='text-[#364152] text-sm font-medium'>{t('Selected staff')}</h1>
+          <p className='w-fit px-2 py-1 border border-[#34C759] bg-[#E8FFEE] text-[#34C759] text-xs font-normal rounded-full'>تم الاختيار</p>
+        </header>
+
+        <div className='flex justify-between mt-2'>
+          <div className='text-sm '>
+            <h1 className='text-[#364152] font-medium '>سارة السيد</h1>
+            <h3 className='text-primary font-normal'>كبيرة مصففي الشعر</h3>
+          </div>
+
+          
+          <div className=' flex items-center'>
+            <input type="checkbox" className={inputClassName2}/>
+          </div>
+
+        </div>
+
+        <div className="border border-[#E3E8EF] my-2" />
+
+      </section>
       
     </main>
   )
