@@ -12,7 +12,6 @@ function AddPage({open , setOpen}) {
     <MotionConfig reducedMotion="user">
       <Dialog
         open={open}
-        onClose={() => setOpen(false)}
         aria-labelledby="alert-dialog-title"
         aria-describedby="alert-dialog-description"
         PaperProps={{ className: "rerquest-dialog" }}

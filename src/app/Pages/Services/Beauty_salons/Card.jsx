@@ -1,10 +1,11 @@
 'use client'
 import { t } from 'i18next'
 import React, { useState } from 'react'
+import EditPage from './Edit/page';
 
 function Card() {
   const [isSelected, setIsSelected] = useState(false);
-
+  const[openEdit , setOpenEdit] = useState(false)
   return (
     <>
 
@@ -18,7 +19,9 @@ function Card() {
 
           <div className='flex justify-between'>
             <h1 className='text-[#364152] text-lg font-medium'>قص وسشوار ملكي فاخر</h1>
-            <button className='flex gap-1 cursor-pointer'>
+            <button 
+              onClick={()=>setOpenEdit(true)}
+              className='flex gap-1 cursor-pointer'>
               <span><img src="/images/icons/EditYellow.svg" alt="" /></span>
               <span className='text-primary text-base font-normal'>{t('Service modification')}</span>
             </button>
@@ -45,6 +48,7 @@ function Card() {
         </section>
       </main>
 
+      <EditPage open={openEdit} setOpen={setOpenEdit}/>
     </>
   )
 }
