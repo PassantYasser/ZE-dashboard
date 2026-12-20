@@ -2045,6 +2045,8 @@
   "The designated member is responsible for managing work shifts, the waiting queue, and the branch’s operational processes.":"يتولى العضو المختار إدارة مناوبات العمل وطابور الانتظار والعمليات التشغيلية للفرع.",
   "Branch operational status":"حالة تشغيل الفرع",
   "Active branches appear automatically in the customer booking app.":"الفروع النشطة تظهر تلقائياً في تطبيق حجز العملاء",
+  "Edit branch details":"تعديل بيانات الفرع",
+  "Updating branch location information and appointing a branch manager":"تحديث معلومات موقع الفرع وتعيين مدير للفرع",
   
 
   
