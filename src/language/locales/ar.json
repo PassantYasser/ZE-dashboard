@@ -2036,6 +2036,17 @@
   "Selected Services":"الخدمات المختارة",
   "Selection made":"تم الاختيار",
   "Service Type":"نوع الخدمة",
+  "Daily working hours":"ساعات العمل اليومية",
+  "Confirm project creation":"تأكيد إنشاء مشروع",
+  "Salon":"صالون",
+  "Home-based":"منزلي",
+  "Salon and home-based":"صالون و منزلي",
+  "Appointing an employee as a branch manager":"تعيين موظف كمدير فرع",
+  "The designated member is responsible for managing work shifts, the waiting queue, and the branch’s operational processes.":"يتولى العضو المختار إدارة مناوبات العمل وطابور الانتظار والعمليات التشغيلية للفرع.",
+  "Branch operational status":"حالة تشغيل الفرع",
+  "Active branches appear automatically in the customer booking app.":"الفروع النشطة تظهر تلقائياً في تطبيق حجز العملاء",
+  
+
   
 
 
