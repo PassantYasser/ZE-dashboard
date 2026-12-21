@@ -7,7 +7,7 @@ function Details({open , setOpen}) {
   const {t} = useTranslation()
 
   return (
-    <div>
+    <>
       
       <Dialog
         open={open}
@@ -64,7 +64,7 @@ function Details({open , setOpen}) {
 
       </Dialog>
 
-    </div>
+    </>
   )
 }
 
