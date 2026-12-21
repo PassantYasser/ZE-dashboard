@@ -7,7 +7,7 @@ function Boxes() {
   return (
     <main className='grid grid-cols-2 gap-3'>
 
-      <article className='group relative overflow-hidden bg-white border border-red-200/85 rounded-3px p-5 shadow-xs hover:shadow-lg hover:border-red-200 transition-all duration-300'  >
+      <article className='group relative overflow-hidden bg-white border border-slate-200/85 rounded-3px p-5 shadow-xs hover:shadow-lg hover:border-red-200 transition-all duration-300'  >
         <div className='flex items-center gap-3.5'>
           <div className='w-12 h-12 flex justify-center items-center bg-[#FEF3F2]/30 rounded-3px group-hover:scale-110 group-hover:bg-[#FEF3F2]/50 transition-all duration-300 shadow-xs'>
             <img src="/images/icons/invoice-red.svg" alt="" className='w-6 h-6 transition-transform duration-300 group-hover:rotate-3' />
