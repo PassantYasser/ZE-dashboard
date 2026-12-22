@@ -28,7 +28,9 @@ import { useTranslation } from 'react-i18next'
             ))}
           </div>
           <div className='flex justify-end'>
-            <button className='bg-primary text-white w-[50%] h-12 rounded-3px cursor-pointer'>{t('Adding a new team member')}</button>
+            <button 
+              onClick={()=>router.push(`/Pages/Activity_Settings/Beauty_salons_Module/Staff_and_Shift/Add`)}
+              className='bg-primary text-white w-[50%] h-12 rounded-3px cursor-pointer'>{t('Adding a new team member')}</button>
           </div>
         </main>
         
