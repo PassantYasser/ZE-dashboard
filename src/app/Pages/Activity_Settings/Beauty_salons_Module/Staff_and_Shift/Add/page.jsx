@@ -5,6 +5,7 @@ import MainLayout from '@/app/Components/MainLayout/MainLayout'
 import { useTranslation } from 'react-i18next'
 import Form from './Form'
 import Day_Time from './Day_Time'
+import SwitchForm from './SwitchForm'
 
 function Addpage() {
   const {t} = useTranslation()
@@ -20,6 +21,7 @@ function Addpage() {
         <Image/>
         <Form/>
         <Day_Time/>
+        <SwitchForm/>
       </div>
       
     </MainLayout>

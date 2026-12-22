@@ -189,7 +189,7 @@ function Day_Time() {
         <button
           type="button"
           onClick={addPeriod}
-          className="flex h-12 w-full items-center justify-center gap-2 rounded-lg border border-[#E3E8EF] text-sm text-[#364152] cursor-pointer hover:bg-[#F8FAFC]"
+          className="flex h-12 w-full items-center justify-center gap-2 rounded-lg border border-primary text-sm text-primary cursor-pointer hover:bg-[#F8FAFC]"
         >
           <span className="text-lg leading-none">+</span>
           {t('Add period')}
