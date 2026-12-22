@@ -22,6 +22,18 @@ function Addpage() {
         <Form/>
         <Day_Time/>
         <SwitchForm/>
+
+
+        {/* btn */}
+        <section className='flex justify-between gap-4 w-full my-4 '>
+          <button className='w-[20%] h-14  border border-[#697586] text-[#697586] text-base font-medium rounded-3px hover:opacity-90 transition-opacity cursor-pointer'>
+            {t('cancel')}
+          </button>
+
+          <button className='w-[20%] h-14 bg-primary text-white text-base font-medium rounded-3px hover:opacity-90 transition-opacity cursor-pointer'>
+            {t('Employee Registration')}
+          </button>
+        </section>
       </div>
       
     </MainLayout>

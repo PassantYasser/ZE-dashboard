@@ -111,11 +111,13 @@ function Day_Time() {
   const formatTime = (value) => (value ? value.locale(locale).format('hh:mm A') : '')
 
   return (
+    <>
+    <p className="text-sm text-[#0F022E]">{t('Available days and times')}</p>
     <LocalizationProvider dateAdapter={AdapterDayjs} adapterLocale={locale}>
-      <section className="flex flex-col gap-4">
+      <section className="flex flex-col gap-4 shadow-[0_0_4px_0_rgba(0,0,0,0.20)] p-4 rounded-3px">
         <div className="flex flex-col gap-3">
           <div className="flex items-center justify-between gap-3">
-            <p className="text-sm text-[#697586]">{t('Available days and times')}</p>
+            <p className="text-sm text-[#697586]">{t('days')}</p>
             <label className="flex shrink-0 items-center gap-2 cursor-pointer">
               <span className="text-sm text-[#364152]">{t('All days')}</span>
               <input
@@ -134,7 +136,7 @@ function Day_Time() {
                   key={day.id}
                   type="button"
                   onClick={() => toggleDay(day.id)}
-                  className={`h-10 min-w-0 flex-1 rounded-lg border text-sm cursor-pointer transition-colors duration-200 ${
+                  className={`h-10 min-w-0 flex-1 rounded-3px border text-sm cursor-pointer transition-colors duration-200 ${
                     selected
                       ? 'border-primary bg-white text-primary'
                       : 'border-[#E3E8EF] bg-white text-[#9AA4B2] hover:border-[#CDD5DF]'
@@ -189,7 +191,7 @@ function Day_Time() {
         <button
           type="button"
           onClick={addPeriod}
-          className="flex h-12 w-full items-center justify-center gap-2 rounded-lg border border-primary text-sm text-primary cursor-pointer hover:bg-[#F8FAFC]"
+          className="flex h-12 w-full items-center justify-center gap-2 rounded-3px border border-primary text-sm text-primary cursor-pointer "
         >
           <span className="text-lg leading-none">+</span>
           {t('Add period')}
@@ -231,6 +233,7 @@ function Day_Time() {
         </div>
       </section>
     </LocalizationProvider>
+    </>
   )
 }
 
