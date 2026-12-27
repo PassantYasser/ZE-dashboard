@@ -12,6 +12,7 @@ import Staff_and_ShiftPage from './Staff_and_Shift/page'
 import Operating_HoursPage from './Operating_Hours/page'
 import Home_Delivery_FeesPage from './Home_Delivery_Fees/page'
 import RatingPage from './Rating/page'
+import Package_and_OptionsPage from './Package_and_Options/page'
 
 const tabContainerVariants = {
   hidden: {},
@@ -80,6 +81,7 @@ function Beauty_salons_ModulePage() {
       {id:5  , name:t('Operating Hours and Duty Rosters') },
       {id:6  , name:t('Reviews') },
       {id:7  , name:t('Home Delivery Fees and Coverage Area')  },
+      {id:8  , name:t('The Package and Options')  },
     ]
   
     const tabPages = {
@@ -88,8 +90,9 @@ function Beauty_salons_ModulePage() {
       3:  <Reports_and_FinancialPage/>,
       4:  <Staff_and_ShiftPage/>,
       5:  <Operating_HoursPage/>,
-      6: <RatingPage />,
+      6:  <RatingPage />,
       7:  <Home_Delivery_FeesPage/>,
+      8:  <Package_and_OptionsPage/>
 
     }
   return (
