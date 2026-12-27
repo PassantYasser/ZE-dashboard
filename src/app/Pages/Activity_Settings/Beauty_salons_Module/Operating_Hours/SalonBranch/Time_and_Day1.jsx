@@ -53,7 +53,7 @@ function TimeField({ value, onChange, locale }) {
   )
 }
 
-function Time_and_Day() {
+function Time_and_Day1() {
   const { t, i18n } = useTranslation()
   const locale = i18n.language?.startsWith('ar') ? 'ar' : 'en'
 
@@ -284,4 +284,4 @@ function Time_and_Day() {
   )
 }
 
-export default Time_and_Day
+export default Time_and_Day1
