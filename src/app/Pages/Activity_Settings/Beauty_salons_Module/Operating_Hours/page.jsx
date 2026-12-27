@@ -144,6 +144,11 @@ function Operating_HoursPage() {
           <HomeBranchPage />
         )}
       </section>
+
+
+      <button className='bg-primary text-white w-[30%] h-14 rounded-3px my-4 cursor-pointer'>
+        {t('Tracking work hours and shift schedules')}
+      </button>
     </>
   )
 }

@@ -2105,6 +2105,14 @@
   "Salon Opening Hours":"دوام الصالون",
   "Aligning in-home service days with salon operating hours":"مطابقة ايام الخدمة المنزلية مع دوام الصالون",
   "Home service requests are available to customers only on active days and within the delivery time slots specified below.":"طلبات الخدمة المنزلية متاحة للعملاء فقط خلال الأيام المفعلة وضمن فترات التوصيل المحددة أدناه.",
+  "Tracking work hours and shift schedules":"حفظ اوقات العمل وجداول الدوام",
+  "Owner reply":"رد المالك",
+  "Edit reply":"تعديل الرد",
+  "Reply as the owner":"الرد بصفتك المالك",
+  "Write your reply here":"اكتب ردك على {{name}} هنا...",
+  "Edit response":"تعديل الرد",
+  "Owner's response":"رد المالك",
+  
   
 
   
