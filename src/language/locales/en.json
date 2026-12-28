@@ -2118,11 +2118,14 @@
   "Pricing Structure for External Services: Distance-Based Calculation":"Pricing Structure for External Services: Distance-Based Calculation",
   "Criteria for calculating home service fees":"Criteria for calculating home service fees",
   "Basic crew transfer fee":"Basic crew transfer fee",
-  "Price per kilometer":"Price per kilometer",
-  "SAR":"SAR",
-  "SAR per km":"SAR / km",
   "Calculated automatically as a service-opening fee for crew travel and preparing the work kit.":"Calculated automatically as a service-opening fee for crew travel and preparing the work kit.",
   "Calculated automatically based on the driving distance from the branch to the customer's door.":"Calculated automatically based on the driving distance from the branch to the customer's door.",
+  "Providing home-based services":"Providing home-based services",
+  "Maximum coverage distance":"Maximum coverage distance",
+  "Minimum order":"Minimum order",
+  "km":"km",
+  "Free delivery limit (order value)":"Free delivery limit (order value)",
+  "Orders within this distance or less get free delivery.":"Orders within this distance or less get free delivery.",
   
   
   

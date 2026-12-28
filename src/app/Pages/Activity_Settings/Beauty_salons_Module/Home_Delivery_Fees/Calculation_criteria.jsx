@@ -4,8 +4,7 @@ import { useTranslation } from 'react-i18next'
 
 function Calculation_criteria() {
   const { t } = useTranslation()
-  const [baseFee, setBaseFee] = useState('50')
-  const [pricePerKm, setPricePerKm] = useState('3.5')
+
 
   return (
     <section className="flex flex-col gap-5 rounded-3px bg-white p-4 shadow-[0_0_4px_0_rgba(0,0,0,0.20)]">
