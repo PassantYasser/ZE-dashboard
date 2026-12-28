@@ -1,6 +1,7 @@
 'use client'
 import React from 'react'
 import { useTranslation } from 'react-i18next'
+import { motion } from 'framer-motion'
 
 const BASE_FEE = 78745
 const RATE_PER_KM = 3.5
@@ -17,9 +18,11 @@ function FeeProgressBar({ label, value, unit, min, max }) {
         </p>
       </div>
       <div className="h-1.5 w-full rounded-full bg-[#E8EDF3] overflow-hidden">
-        <div
+        <motion.div
+          initial={{ width: 0 }}
+          animate={{ width: `${percent}%` }}
+          transition={{ duration: 0.5, ease: 'easeOut' }}
           className="h-full rounded-full bg-primary"
-          style={{ width: `${percent}%` }}
         />
       </div>
     </div>
@@ -38,15 +41,22 @@ function Instant_Fee_Simulator_Calculator() {
   const money = (amount) => `${amount} ${t('SAR')}`
 
   return (
-    <section className="mt-4 flex flex-col gap-5 rounded-3px bg-[#FFF8EE] border border-[#F5DFA3] p-4">
+    <motion.section
+      initial={{ opacity: 0, y: 10 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.28, ease: 'easeOut', delay: 0.08 }}
+      className="mt-4 flex flex-col gap-5 rounded-3px bg-[#FFF8EE] border border-[#F5DFA3] p-4 shadow-2xs"
+    >
       <div className="flex items-center justify-between gap-3">
         <h2 className="text-base font-medium text-[#364152]">{t('Instant fee calculator')}</h2>
-        <button
+        <motion.button
           type="button"
-          className="h-9 rounded-full border border-primary px-2 text-sm text-primary"
+          whileHover={{ scale: 1.02 }}
+          whileTap={{ scale: 0.97 }}
+          className="h-9 rounded-full border border-primary px-2 text-sm text-primary cursor-pointer hover:bg-primary/5 transition-colors duration-200"
         >
           {t('Calculation trial')}
-        </button>
+        </motion.button>
       </div>
 
       <FeeProgressBar
@@ -88,7 +98,7 @@ function Instant_Fee_Simulator_Calculator() {
           <p className="text-sm font-medium text-[#364152]">{money(netAmount)}</p>
         </div>
       </div>
-    </section>
+    </motion.section>
   )
 }
 

@@ -1,13 +1,18 @@
 'use client'
-import React, { useState } from 'react'
+import React from 'react'
 import { useTranslation } from 'react-i18next'
+import { motion } from 'framer-motion'
 
 function Calculation_criteria() {
   const { t } = useTranslation()
 
-
   return (
-    <section className="flex flex-col gap-5 rounded-3px bg-white p-4 shadow-[0_0_4px_0_rgba(0,0,0,0.20)]">
+    <motion.section
+      initial={{ opacity: 0, y: 10 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.25, ease: 'easeOut' }}
+      className="flex flex-col gap-5 rounded-3px bg-white p-4 shadow-[0_0_4px_0_rgba(0,0,0,0.20)] hover:shadow-[0_4px_14px_0_rgba(0,0,0,0.08)] transition-shadow duration-200"
+    >
       <h1 className="text-base font-medium text-[#364152]">
         {t('Criteria for calculating home service fees')}
       </h1>
@@ -20,10 +25,10 @@ function Calculation_criteria() {
             50 ر.س
           </p>
         </div>
-        <label className="flex h-11 items-center rounded-3px border border-[#E3E8EF] px-3">
+        <label className="flex h-11 items-center rounded-3px border border-[#E3E8EF] focus-within:border-primary px-3 transition-colors duration-200">
           <input
             type="text"
-            className="w-14 bg-transparent text-sm text-[#364152] outline-none"
+            className="w-full bg-transparent text-sm text-[#364152] outline-none"
           />
         </label>
         <p className=" text-xs  text-[#949494]">
@@ -39,17 +44,17 @@ function Calculation_criteria() {
             50 ر.س
           </p>
         </div>
-        <label className="flex h-11 items-center rounded-3px border border-[#E3E8EF] px-3">
+        <label className="flex h-11 items-center rounded-3px border border-[#E3E8EF] focus-within:border-primary px-3 transition-colors duration-200">
           <input
             type="text"
-            className="w-14 bg-transparent text-sm text-[#364152] outline-none"
+            className="w-full bg-transparent text-sm text-[#364152] outline-none"
           />
         </label>
         <p className="text-xs  text-[#949494]">
           {t("Calculated automatically based on the driving distance from the branch to the customer's door.")}
         </p>
       </div>
-    </section>
+    </motion.section>
   )
 }
 
