@@ -2113,6 +2113,15 @@
   "Edit response":"تعديل الرد",
   "Owner's response":"رد المالك",
   "The Package and Options":"الباقة والخيارات",
+  "Home delivery fees and coverage area":"رسوم التوصيل المنزلي ونطاق التغطية",
+  "Pricing Structure for External Services: Distance-Based Calculation":"هيكلية تسعير الخدمات الخارجية احتساب المسافات",
+  "Criteria for calculating home service fees":"معايير احتساب رسوم الخدمة المنزلية",
+  "Basic crew transfer fee":"الرسوم الأساسية لانتقال الطاقم",
+  "Price per kilometer":"سعر الكيلومتر الواحد",
+  "SAR":"ر.س",
+  "SAR per km":"ر.س / كم",
+  "Calculated automatically as a service-opening fee for crew travel and preparing the work kit.":"تحسب تلقائياً كرسوم فتح خدمة لانتقال الكادر وتجهيز حقيبة العمل.",
+  "Calculated automatically based on the driving distance from the branch to the customer's door.":"تحسب تلقائياً بناءً على مسافة القيادة من موقع الفرع حتى باب العميل.",
   
   
 
