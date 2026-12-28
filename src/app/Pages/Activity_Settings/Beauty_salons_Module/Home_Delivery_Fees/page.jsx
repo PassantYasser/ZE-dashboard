@@ -3,6 +3,7 @@ import React from 'react'
 import { useTranslation } from 'react-i18next'
 import Calculation_criteria from './Calculation_criteria'
 import Providing_home_services from './Providing_home_services'
+import Instant_Fee_Simulator_Calculator from './Instant_Fee_Simulator_Calculator'
 
 function Home_Delivery_FeesPage() {
   const {t} = useTranslation()
@@ -20,8 +21,8 @@ function Home_Delivery_FeesPage() {
         <div className='grid grid-cols-2 gap-4 '>
           <Calculation_criteria />
           <Providing_home_services />
-
         </div>
+        <Instant_Fee_Simulator_Calculator />
       </main>
       
     </>
