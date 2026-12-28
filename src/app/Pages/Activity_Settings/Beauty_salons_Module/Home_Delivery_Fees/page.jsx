@@ -23,6 +23,21 @@ function Home_Delivery_FeesPage() {
           <Providing_home_services />
         </div>
         <Instant_Fee_Simulator_Calculator />
+
+        <div className='flex gap-2'>
+          <p className='border border-primary text-sm bg-[#FDF7E8] text-primary w-full h-14 rounded-3px flex items-center px-4 my-4 '>
+            {t('Home service requests are available to customers only on active days and within the delivery time slots specified below.')}
+          </p>
+
+          <p className='border border-[#5978DD] text-sm bg-[#ECF1FF] text-[#5978DD] w-full h-14 rounded-3px flex items-center px-4 my-4 '>
+            {t('Aligning in-home service days with salon operating hours')}
+          </p>
+        </div>
+
+        <button className='bg-primary text-white w-[30%] h-14 rounded-3px my-4 cursor-pointer'>
+          {t('Save delivery settings and fees')}
+        </button>
+
       </main>
       
     </>

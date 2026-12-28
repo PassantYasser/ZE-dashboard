@@ -38,7 +38,7 @@ function Instant_Fee_Simulator_Calculator() {
   const money = (amount) => `${amount} ${t('SAR')}`
 
   return (
-    <section className="mt-4 flex flex-col gap-5 rounded-3px bg-[#FFF8EE] p-4">
+    <section className="mt-4 flex flex-col gap-5 rounded-3px bg-[#FFF8EE] border border-[#F5DFA3] p-4">
       <div className="flex items-center justify-between gap-3">
         <h2 className="text-base font-medium text-[#364152]">{t('Instant fee calculator')}</h2>
         <button
@@ -65,8 +65,8 @@ function Instant_Fee_Simulator_Calculator() {
         max={1000}
       />
 
-      <div className="rounded-3px bg-white px-4">
-        <div className="flex items-center justify-between gap-3 border-b border-[#F2F4F7] py-3">
+      <div className="rounded-3px bg-white border border-[#CDD5DF] p-3 ">
+        <div className="flex items-center justify-between gap-3 ">
           <p className="text-sm text-[#364152]">{t('Basic fees')}:</p>
           <p className="text-sm font-medium text-[#364152]">{money(BASE_FEE)}</p>
         </div>
@@ -78,15 +78,12 @@ function Instant_Fee_Simulator_Calculator() {
           <p className="text-sm font-medium text-primary">{money(distanceCost)}+</p>
         </div>
 
-        <div className="flex items-start justify-between gap-3 border-b border-[#F2F4F7] py-3">
-          <div>
-            <p className="text-sm text-[#364152]">{t('Final delivery fees')}:</p>
-            <p className="text-xs text-[#949494]">{t('The amount due reaches the customer')}</p>
-          </div>
+        <div className="flex items-start justify-between gap-3 py-3">
+          <p className="text-sm text-[#364152]">{t('Final delivery fees')}:</p>
           <p className="text-sm font-medium text-[#364152]">{money(finalFees)}</p>
         </div>
 
-        <div className="flex items-center justify-between gap-3 py-3">
+        <div className="flex items-center justify-between gap-3 ">
           <p className="text-sm text-[#364152]">{t('Net amount due from the customer')}:</p>
           <p className="text-sm font-medium text-[#364152]">{money(netAmount)}</p>
         </div>
