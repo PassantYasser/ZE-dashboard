@@ -1,12 +1,15 @@
 'use client'
 import { Dialog } from '@mui/material'
-import React from 'react'
+import React, { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { motion, MotionConfig } from 'framer-motion'
 import Content from './Content';
 
 function AddPage({open , setOpen ,getQueuepreview}) {
   const {t} = useTranslation();
+  // const [formData , setFormData] = useState({
+    
+  // })
 
   return (
     <MotionConfig reducedMotion="user">

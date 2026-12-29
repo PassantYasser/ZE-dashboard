@@ -72,3 +72,8 @@ export const startServe = async({id})=>{
   const response = await API.post(`/provider/beauty-salons/walk-in-queue/${id}/serve`)
   return response.data
 }
+
+export const addWalkQueue = async(formData)=>{
+  const response = await API.post(`/provider/beauty-salons/walk-in-queue` , formData)
+  return response.data
+}
