@@ -1,5 +1,5 @@
 "use client"
-import React from 'react'
+import React, { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { motion } from 'framer-motion'
 
@@ -21,8 +21,19 @@ const cardVariants = {
   },
 }
 
-function Cards({getWalkQueue}) {
+function Cards({getWalkQueue, onMove}) {
   const {t} = useTranslation()
+  const [movingKey, setMovingKey] = useState(null)
+
+  const handleMoveClick = async (id, direction) => {
+    if (!id || !onMove || movingKey) return
+    setMovingKey(`${id}-${direction}`)
+    try {
+      await onMove(id, direction)
+    } finally {
+      setMovingKey(null)
+    }
+  }
 
   return (
     <motion.main
@@ -31,7 +42,10 @@ function Cards({getWalkQueue}) {
       animate="visible"
       className='grid grid-cols-2 gap-6 mt-6'
     >
-      {getWalkQueue?.queue?.map((queue)=>(
+      {(getWalkQueue?.queue || []).map((queue, index, arr) => {
+        const isFirst = index === 0
+        const isLast = index === arr.length - 1
+        return (
         <section key={queue?.queue_id} className='shadow-[0_0_4px_0_rgba(0,0,0,0.20)] hover:shadow-[0_6px_18px_rgba(0,0,0,0.08)] border border-transparent hover:border-gray-200/70 p-4 rounded-3px bg-white transition-all duration-200'>
           <div className='flex justify-between '>
             <div className='flex gap-1 '>
@@ -91,26 +105,39 @@ function Cards({getWalkQueue}) {
             <div className='flex gap-2 w-[20%]'>
               <motion.button
                 type="button"
-                whileHover={{ scale: 1.04, backgroundColor: '#F5F5F5' }}
-                whileTap={{ scale: 0.94 }}
+                disabled={isFirst || Boolean(movingKey)}
+                onClick={() => handleMoveClick(queue?.queue_id ?? queue?.id, 'up')}
+                whileHover={isFirst ? undefined : { scale: 1.04, backgroundColor: '#F5F5F5' }}
+                whileTap={isFirst ? undefined : { scale: 0.94 }}
                 transition={{ type: 'spring', stiffness: 400, damping: 22 }}
-                className='border border-[#DDDDDD66] hover:border-[#CDD5DF] bg-[#FDFDFD] w-full rounded-3px flex justify-center items-center cursor-pointer transition-colors duration-200'
+                className={`border w-full rounded-3px flex justify-center items-center transition-colors duration-200 ${
+                  isFirst
+                    ? 'border-[#E3E8EF] bg-[#F1F5F9] opacity-40 cursor-not-allowed'
+                    : 'border-[#DDDDDD66] hover:border-[#CDD5DF] bg-[#FDFDFD] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed'
+                }`}
               >
                 <img src="/images/icons/arrow-up.svg" alt="" />
               </motion.button>
               <motion.button
                 type="button"
-                whileHover={{ scale: 1.04, backgroundColor: '#F5F5F5' }}
-                whileTap={{ scale: 0.94 }}
+                disabled={isLast || Boolean(movingKey)}
+                onClick={() => handleMoveClick(queue?.queue_id ?? queue?.id, 'down')}
+                whileHover={isLast ? undefined : { scale: 1.04, backgroundColor: '#F5F5F5' }}
+                whileTap={isLast ? undefined : { scale: 0.94 }}
                 transition={{ type: 'spring', stiffness: 400, damping: 22 }}
-                className='border border-[#DDDDDD66] hover:border-[#CDD5DF] bg-[#FDFDFD] w-full rounded-3px flex justify-center items-center cursor-pointer transition-colors duration-200'
+                className={`border w-full rounded-3px flex justify-center items-center transition-colors duration-200 ${
+                  isLast
+                    ? 'border-[#E3E8EF] bg-[#F1F5F9] opacity-40 cursor-not-allowed'
+                    : 'border-[#DDDDDD66] hover:border-[#CDD5DF] bg-[#FDFDFD] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed'
+                }`}
               >
                 <img src="/images/icons/ArrowDown_gray.svg" alt="" />
               </motion.button>
             </div>
           </div>
         </section>
-      ))}
+        )
+      })}
       
     </motion.main>
   )
