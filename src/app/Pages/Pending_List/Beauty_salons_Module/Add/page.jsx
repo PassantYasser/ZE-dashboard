@@ -1,9 +1,11 @@
 'use client'
 import { Dialog } from '@mui/material'
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { motion, MotionConfig } from 'framer-motion'
 import Content from './Content';
+import { useDispatch, useSelector } from 'react-redux'
+import { getWalkServicesThunk } from '@/redux/slice/Pending_List/Pending_ListSlice'
 
 function AddPage({open , setOpen ,getQueuepreview}) {
   const {t} = useTranslation();
@@ -11,6 +13,13 @@ function AddPage({open , setOpen ,getQueuepreview}) {
     
   // })
 
+  const dispatch = useDispatch();
+  const {getWalkServices} = useSelector((state)=>state.PendingList)
+  useEffect(()=>{
+    dispatch(getWalkServicesThunk())
+  },[dispatch])
+
+  console.log('getWalkServices' , getWalkServices);
   return (
     <MotionConfig reducedMotion="user">
       <Dialog
@@ -47,7 +56,7 @@ function AddPage({open , setOpen ,getQueuepreview}) {
         <div className="border border-[#E3E8EF] my-4" />
 
         <div className='px-6'>
-          <Content/>
+          <Content getWalkServices={getWalkServices}/>
 
           {/* note */}
           <motion.section
