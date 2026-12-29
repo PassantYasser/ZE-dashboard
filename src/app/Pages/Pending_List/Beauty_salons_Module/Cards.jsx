@@ -21,9 +21,10 @@ const cardVariants = {
   },
 }
 
-function Cards({getWalkQueue, onMove}) {
+function Cards({getWalkQueue, onMove, onCall}) {
   const {t} = useTranslation()
   const [movingKey, setMovingKey] = useState(null)
+  const [callingId, setCallingId] = useState(null)
 
   const handleMoveClick = async (id, direction) => {
     if (!id || !onMove || movingKey) return
@@ -32,6 +33,16 @@ function Cards({getWalkQueue, onMove}) {
       await onMove(id, direction)
     } finally {
       setMovingKey(null)
+    }
+  }
+
+  const handleCallClick = async (id) => {
+    if (!id || !onCall || callingId) return
+    setCallingId(id)
+    try {
+      await onCall(id)
+    } finally {
+      setCallingId(null)
     }
   }
 
@@ -84,10 +95,12 @@ function Cards({getWalkQueue, onMove}) {
             <div className='flex gap-2 w-[80%]'>
               <motion.button
                 type="button"
+                disabled={Boolean(callingId)}
+                onClick={() => handleCallClick(queue?.queue_id ?? queue?.id)}
                 whileHover={{ scale: 1.015, backgroundColor: '#FAF0D7' }}
                 whileTap={{ scale: 0.985 }}
                 transition={{ type: 'spring', stiffness: 400, damping: 24 }}
-                className='w-full border border-primary bg-[#FDF7E8] text-primary h-14 px-4 rounded-3px cursor-pointer transition-all duration-200'
+                className='w-full border border-primary bg-[#FDF7E8] text-primary h-14 px-4 rounded-3px cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200'
               >
                 {t('Calling the customer')}
               </motion.button>

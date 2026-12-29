@@ -62,3 +62,8 @@ export const getQueuepreview = async()=>{
   const response = await API.get('/provider/beauty-salons/queue-preview')
   return response.data
 }
+
+export const customerCall = async({id})=>{
+  const response = await API.post(`/provider/beauty-salons/walk-in-queue/${id}/call`)
+  return response.data
+}
