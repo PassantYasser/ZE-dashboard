@@ -67,3 +67,8 @@ export const customerCall = async({id})=>{
   const response = await API.post(`/provider/beauty-salons/walk-in-queue/${id}/call`)
   return response.data
 }
+
+export const startServe = async({id})=>{
+  const response = await API.post(`/provider/beauty-salons/walk-in-queue/${id}/serve`)
+  return response.data
+}

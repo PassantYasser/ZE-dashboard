@@ -21,10 +21,11 @@ const cardVariants = {
   },
 }
 
-function Cards({getWalkQueue, onMove, onCall}) {
+function Cards({getWalkQueue, onMove, onCall, onServe}) {
   const {t} = useTranslation()
   const [movingKey, setMovingKey] = useState(null)
   const [callingId, setCallingId] = useState(null)
+  const [servingId, setServingId] = useState(null)
 
   const handleMoveClick = async (id, direction) => {
     if (!id || !onMove || movingKey) return
@@ -43,6 +44,16 @@ function Cards({getWalkQueue, onMove, onCall}) {
       await onCall(id)
     } finally {
       setCallingId(null)
+    }
+  }
+
+  const handleServeClick = async (id) => {
+    if (!id || !onServe || servingId) return
+    setServingId(id)
+    try {
+      await onServe(id)
+    } finally {
+      setServingId(null)
     }
   }
 
@@ -107,10 +118,12 @@ function Cards({getWalkQueue, onMove, onCall}) {
 
               <motion.button
                 type="button"
+                disabled={Boolean(servingId)}
+                onClick={() => handleServeClick(queue?.queue_id ?? queue?.id)}
                 whileHover={{ scale: 1.015, filter: 'brightness(1.05)' }}
                 whileTap={{ scale: 0.985 }}
                 transition={{ type: 'spring', stiffness: 400, damping: 24 }}
-                className='w-full bg-primary text-white h-14 px-4 rounded-3px cursor-pointer shadow-xs hover:shadow-md transition-all duration-200'
+                className='w-full bg-primary text-white h-14 px-4 rounded-3px cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed shadow-xs hover:shadow-md transition-all duration-200'
               >
                 {t('Start Service')}
               </motion.button>

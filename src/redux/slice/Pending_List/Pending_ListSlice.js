@@ -1,4 +1,4 @@
-import { addWaitlist, arrivedWaitlist, customerCall, delayWaitlist, getQueuepreview, getScanWaitlist, getWaitingList, getwaitlistAnalysis, getWalkQueue, moveDirection, scanWaitlist, seatedWaitlist } from "@/redux/api/Pending_List/Pending_ListApi";
+import { addWaitlist, arrivedWaitlist, customerCall, delayWaitlist, getQueuepreview, getScanWaitlist, getWaitingList, getwaitlistAnalysis, getWalkQueue, moveDirection, scanWaitlist, seatedWaitlist, startServe } from "@/redux/api/Pending_List/Pending_ListApi";
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 
 
@@ -130,6 +130,17 @@ export const customerCallThunk = createAsyncThunk('PendingList/customerCall',
   async({id} , {rejectWithValue})=>{
     try{
       const response = await customerCall({id})
+      return response
+    }catch(error){
+      return rejectWithValue(error.response?.data || error.message);
+    }
+  }
+)
+
+export const startServeThunk = createAsyncThunk('PendingList/startServeThunk',
+  async({id} , {rejectWithValue})=>{
+    try{
+      const response = await startServe({id})
       return response
     }catch(error){
       return rejectWithValue(error.response?.data || error.message);
@@ -323,6 +334,19 @@ const Pending_ListSlice = createSlice({
         state.error = null;
       })
       .addCase(customerCallThunk.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.payload; 
+      })
+      //startServeThunk
+      .addCase(startServeThunk.pending , (state)=>{
+        state.loading =true,
+        state.error = null
+      })
+      .addCase(startServeThunk.fulfilled , (state , action)=>{
+        state.loading = false;
+        state.error = null;
+      })
+      .addCase(startServeThunk.rejected, (state, action) => {
         state.loading = false;
         state.error = action.payload; 
       })

@@ -7,7 +7,7 @@ import Cards from './Cards'
 import { useDispatch, useSelector } from 'react-redux'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'react-toastify'
-import { customerCallThunk, getQueuepreviewThunk, getWalkQueueThunk, moveDirectionThunk } from '@/redux/slice/Pending_List/Pending_ListSlice'
+import { customerCallThunk, getQueuepreviewThunk, getWalkQueueThunk, moveDirectionThunk, startServeThunk } from '@/redux/slice/Pending_List/Pending_ListSlice'
 
 function Beauty_salons_ModulePage() {
   const { t } = useTranslation()
@@ -38,11 +38,23 @@ function Beauty_salons_ModulePage() {
     }
   }, [dispatch, t])
 
+  const handleServe = useCallback(async (id) => {
+    try {
+      const res = await dispatch(startServeThunk({ id })).unwrap()
+      toast.success(res?.message || t('Service started successfully'))
+      await dispatch(getWalkQueueThunk())
+      await dispatch(getQueuepreviewThunk())
+    } catch (error) {
+      toast.error(error?.message || t('Something went wrong'))
+      console.error('Error starting service:', error)
+    }
+  }, [dispatch, t])
+
   return (
     <MainLayout>
       <MotionConfig reducedMotion="user">
         <TitleOfService getQueuepreview={getQueuepreview} />
-        <Cards getWalkQueue={getWalkQueue} onMove={handleMove} onCall={handleCall}/>
+        <Cards getWalkQueue={getWalkQueue} onMove={handleMove} onCall={handleCall} onServe={handleServe}/>
       </MotionConfig>
     </MainLayout>
   )
