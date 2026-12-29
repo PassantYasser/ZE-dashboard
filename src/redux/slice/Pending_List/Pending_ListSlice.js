@@ -1,4 +1,4 @@
-import { addWaitlist, arrivedWaitlist, delayWaitlist, getScanWaitlist, getWaitingList, getwaitlistAnalysis, scanWaitlist, seatedWaitlist } from "@/redux/api/Pending_List/Pending_ListApi";
+import { addWaitlist, arrivedWaitlist, delayWaitlist, getScanWaitlist, getWaitingList, getwaitlistAnalysis, getWalkQueue, scanWaitlist, seatedWaitlist } from "@/redux/api/Pending_List/Pending_ListApi";
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 
 
@@ -90,6 +90,20 @@ export const delayWaitlistThunk = createAsyncThunk('PendingList/delayWaitlist',
   }
 )
 
+/***************************** */
+/** salon */
+
+export const getWalkQueueThunk = createAsyncThunk('PendingList/getWalkQueueThunk',
+  async(_ , {rejectWithValue})=>{
+    try{
+      const response = await getWalkQueue()
+      return response.data
+    }catch(error){
+      return rejectWithValue(error.response?.data || error.message);
+    }
+  }
+)
+
 
 
 
@@ -100,6 +114,8 @@ const initialState = {
   getwaitlistAnalysis:null,
   getWaitingList:[],
   getScanWaitlist:null,
+
+  getWalkQueue:[]
 
 
 
@@ -218,6 +234,20 @@ const Pending_ListSlice = createSlice({
         state.error = null;
       })
       .addCase(delayWaitlistThunk.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.payload; 
+      })
+      //getWalkQueueThunk
+      .addCase(getWalkQueueThunk.pending , (state)=>{
+        state.loading =true,
+        state.error = null
+      })
+      .addCase(getWalkQueueThunk.fulfilled , (state , action)=>{
+        state.loading = false;
+        state.getWalkQueue = action.payload; 
+        state.error = null;
+      })
+      .addCase(getWalkQueueThunk.rejected, (state, action) => {
         state.loading = false;
         state.error = action.payload; 
       })

@@ -44,3 +44,12 @@ export const delayWaitlist = async(formData)=>{
   const response = await API.post('/provider/waitlist/delay',formData)
   return response.data
 }
+
+/***************************** */
+/** salon */
+
+export const getWalkQueue = async()=>{
+  const response = await API.get('/provider/beauty-salons/walk-in-queue')
+  return response.data
+}
+
