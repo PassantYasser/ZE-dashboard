@@ -57,3 +57,8 @@ export const moveDirection = async({id , direction})=>{
   const response = await API.post(`/provider/beauty-salons/walk-in-queue/${id}/move`, { direction })
   return response.data
 }
+
+export const getQueuepreview = async()=>{
+  const response = await API.get('/provider/beauty-salons/queue-preview')
+  return response.data
+}

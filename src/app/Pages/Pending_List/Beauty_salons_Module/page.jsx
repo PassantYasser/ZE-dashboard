@@ -5,13 +5,14 @@ import { MotionConfig } from 'framer-motion'
 import TitleOfService from './TitleOfService'
 import Cards from './Cards'
 import { useDispatch, useSelector } from 'react-redux'
-import { getWalkQueueThunk, moveDirectionThunk } from '@/redux/slice/Pending_List/Pending_ListSlice'
+import { getQueuepreviewThunk, getWalkQueueThunk, moveDirectionThunk } from '@/redux/slice/Pending_List/Pending_ListSlice'
 
 function Beauty_salons_ModulePage() {
   const dispatch = useDispatch()
-  const {getWalkQueue} = useSelector((state)=>state.PendingList)
+  const {getWalkQueue , getQueuepreview} = useSelector((state)=>state.PendingList)
   useEffect(()=>{
     dispatch(getWalkQueueThunk())
+    dispatch(getQueuepreviewThunk())
   },[dispatch])
   
   const handleMove = useCallback(async (id, direction) => {
@@ -26,7 +27,7 @@ function Beauty_salons_ModulePage() {
   return (
     <MainLayout>
       <MotionConfig reducedMotion="user">
-        <TitleOfService />
+        <TitleOfService getQueuepreview={getQueuepreview} />
         <Cards getWalkQueue={getWalkQueue} onMove={handleMove}/>
       </MotionConfig>
     </MainLayout>

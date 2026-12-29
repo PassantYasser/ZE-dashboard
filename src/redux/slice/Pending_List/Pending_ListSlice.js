@@ -1,4 +1,4 @@
-import { addWaitlist, arrivedWaitlist, delayWaitlist, getScanWaitlist, getWaitingList, getwaitlistAnalysis, getWalkQueue, moveDirection, scanWaitlist, seatedWaitlist } from "@/redux/api/Pending_List/Pending_ListApi";
+import { addWaitlist, arrivedWaitlist, delayWaitlist, getQueuepreview, getScanWaitlist, getWaitingList, getwaitlistAnalysis, getWalkQueue, moveDirection, scanWaitlist, seatedWaitlist } from "@/redux/api/Pending_List/Pending_ListApi";
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 
 
@@ -115,6 +115,16 @@ export const moveDirectionThunk = createAsyncThunk('PendingList/moveDirection',
   }
 )
 
+export const getQueuepreviewThunk = createAsyncThunk('PendingList/getQueuepreview',
+  async(_ , {rejectWithValue})=>{
+    try{
+      const response = await getQueuepreview()
+      return response.data
+    }catch(error){
+      return rejectWithValue(error.response?.data || error.message);
+    }
+  }
+)
 
 
 
@@ -128,7 +138,8 @@ const initialState = {
   getWaitingList:[],
   getScanWaitlist:null,
 
-  getWalkQueue:[]
+  getWalkQueue:[],
+  getQueuepreview:null
 
 
 
@@ -274,6 +285,20 @@ const Pending_ListSlice = createSlice({
         state.error = null;
       })
       .addCase(moveDirectionThunk.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.payload; 
+      })
+      //getQueuepreviewThunk
+      .addCase(getQueuepreviewThunk.pending , (state)=>{
+        state.loading =true,
+        state.error = null
+      })
+      .addCase(getQueuepreviewThunk.fulfilled , (state , action)=>{
+        state.loading = false;
+        state.getQueuepreview = action.payload; 
+        state.error = null;
+      })
+      .addCase(getQueuepreviewThunk.rejected, (state, action) => {
         state.loading = false;
         state.error = action.payload; 
       })
