@@ -1,4 +1,4 @@
-import { changeStatus, ConfirmDelivery, ConfirmPickUp, getActiveDelivery, getActivity, getBookingNew, getBookingOngoing, getCompanyDashboard, getconversationsLatestUnseen, getcounters, getDashboard, getDriverSettings, getParcelHome, getPropertiesAnalysis, getPropertiesTop, getProviderRate, getProviderState, gettopThreeBookings, getUpcoming, getWaitlist, setModuleId, updateBookingStatus } from "@/redux/api/Home/HomeApi";
+import { changeStatus, ConfirmDelivery, ConfirmPickUp, getActiveDelivery, getActivity, getBookingNew, getBookingOngoing, getCompanyDashboard, getconversationsLatestUnseen, getcounters, getDashboard, getDriverSettings, getParcelHome, getPropertiesAnalysis, getPropertiesTop, getProviderRate, getProviderState, gettopThreeBookings, getUpcoming, getWaitlist, OpenBranch, setModuleId, updateBookingStatus } from "@/redux/api/Home/HomeApi";
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 
 
@@ -258,6 +258,18 @@ export const getActivityThunk = createAsyncThunk('home/getActivity',
     }
   }
 )
+
+export const OpenBranchThunk = createAsyncThunk('home/OpenBranch',
+  async(emergency_closure , thunkAPI)=>{
+    try{
+      const response = await OpenBranch(emergency_closure)
+      return response.data
+    }catch (error) {
+      return thunkAPI.rejectWithValue(error.response?.data)
+    }
+  }
+)
+
 
 const initialState = {
   loading:false,
@@ -605,6 +617,19 @@ const homeSlice = createSlice({
         state.error = null;
       })
       .addCase(getActivityThunk.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.payload;
+      })
+      //OpenBranchThunk
+      .addCase(OpenBranchThunk.pending, (state) => {
+        state.loading = true;
+        state.error = null;
+      })
+      .addCase(OpenBranchThunk.fulfilled, (state, action) => {
+        state.loading = false;
+        state.error = null;
+      })
+      .addCase(OpenBranchThunk.rejected, (state, action) => {
         state.loading = false;
         state.error = action.payload;
       })
