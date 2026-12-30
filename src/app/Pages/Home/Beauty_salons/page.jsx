@@ -7,17 +7,18 @@ import Customer_CardsPage from './Customer_Cards/page'
 import Rapid_operational_proceduresPage from './Rapid_operational_procedures/page'
 import Recent_activityPage from './Recent_activity/page'
 import { useDispatch, useSelector } from 'react-redux'
-import { getDashboardThunk } from '@/redux/slice/Home/HomeSlice'
+import { getActivityThunk, getDashboardThunk } from '@/redux/slice/Home/HomeSlice'
 
 function Beauty_salonsPage() {
 
   const dispatch = useDispatch()
-  const {getDashboard} = useSelector((state)=>state.Home)
+  const {getDashboard , getActivity} = useSelector((state)=>state.Home)
   useEffect(()=>{
     dispatch(getDashboardThunk())
+    dispatch(getActivityThunk())
   },[dispatch])
 
-  console.log('getDashboard' , getDashboard);
+  console.log('getActivity' , getActivity);
 
   return (
     <MainLayout>
@@ -26,7 +27,7 @@ function Beauty_salonsPage() {
         <BoxPage getDashboard={getDashboard}/>
         <Customer_CardsPage getDashboard={getDashboard}/>
         <Rapid_operational_proceduresPage/>
-        <Recent_activityPage />
+        <Recent_activityPage getActivity={getActivity} />
       </div>
       
     </MainLayout>

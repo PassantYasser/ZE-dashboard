@@ -125,3 +125,8 @@ export const getDashboard = async()=>{
   const response = await API.get('/provider/beauty-salons/dashboard')
   return response.data
 }
+
+export const getActivity = async()=>{
+  const response = await API.get('/provider/beauty-salons/activity')
+  return response.data
+}

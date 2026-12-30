@@ -1,4 +1,4 @@
-import { changeStatus, ConfirmDelivery, ConfirmPickUp, getActiveDelivery, getBookingNew, getBookingOngoing, getCompanyDashboard, getconversationsLatestUnseen, getcounters, getDashboard, getDriverSettings, getParcelHome, getPropertiesAnalysis, getPropertiesTop, getProviderRate, getProviderState, gettopThreeBookings, getUpcoming, getWaitlist, setModuleId, updateBookingStatus } from "@/redux/api/Home/HomeApi";
+import { changeStatus, ConfirmDelivery, ConfirmPickUp, getActiveDelivery, getActivity, getBookingNew, getBookingOngoing, getCompanyDashboard, getconversationsLatestUnseen, getcounters, getDashboard, getDriverSettings, getParcelHome, getPropertiesAnalysis, getPropertiesTop, getProviderRate, getProviderState, gettopThreeBookings, getUpcoming, getWaitlist, setModuleId, updateBookingStatus } from "@/redux/api/Home/HomeApi";
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 
 
@@ -248,6 +248,17 @@ export const getDashboardThunk = createAsyncThunk('home/getDashboard',
   }
 )
 
+export const getActivityThunk = createAsyncThunk('home/getActivity',
+  async(_ , thunkAPI)=>{
+    try{
+      const response = await getActivity()
+      return response.data
+    }catch (error) {
+      return thunkAPI.rejectWithValue(error.response?.data)
+    }
+  }
+)
+
 const initialState = {
   loading:false,
   error:null,
@@ -269,6 +280,8 @@ const initialState = {
   getCompanyDashboard:null,
 
   getDashboard:null,
+  getActivity:null,
+
 
 
 
@@ -578,6 +591,20 @@ const homeSlice = createSlice({
         state.error = null;
       })
       .addCase(getDashboardThunk.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.payload;
+      })
+      //getActivityThunk
+      .addCase(getActivityThunk.pending, (state) => {
+        state.loading = true;
+        state.error = null;
+      })
+      .addCase(getActivityThunk.fulfilled, (state, action) => {
+        state.loading = false;
+        state.getActivity = action.payload;
+        state.error = null;
+      })
+      .addCase(getActivityThunk.rejected, (state, action) => {
         state.loading = false;
         state.error = action.payload;
       })
