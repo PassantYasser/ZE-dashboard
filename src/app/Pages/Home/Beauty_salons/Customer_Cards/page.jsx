@@ -1,13 +1,33 @@
 'use client'
-import React from 'react'
+import React, { useState } from 'react'
 import { useTranslation } from 'react-i18next';
+import { useDispatch } from 'react-redux';
+import { toast } from 'react-toastify';
+import { acceptBookingThunk, getActivityThunk, getDashboardThunk } from '@/redux/slice/Home/HomeSlice';
 
 function Customer_CardsPage({getDashboard}) {
   const { t } = useTranslation();
+  const dispatch = useDispatch();
+  const [acceptingId, setAcceptingId] = useState(null);
+
+  const handleAccept = async (id) => {
+    if (!id || acceptingId) return;
+    setAcceptingId(id);
+    try {
+      await dispatch(acceptBookingThunk(id)).unwrap();
+      toast.success(t('Booking accepted successfully'));
+      await dispatch(getDashboardThunk());
+      dispatch(getActivityThunk());
+    } catch (error) {
+      toast.error(error?.message || t('Something went wrong'));
+    } finally {
+      setAcceptingId(null);
+    }
+  };
 
   return (
     <>
-    {getDashboard?.pending_confirmations.length === 0 ? null : (
+    {(getDashboard?.pending_confirmations?.length ?? 0) === 0 ? null : (
       <>
       <h1 className='text-[#364152] text-lg font-bold'>{t('Pending customer confirmations')}</h1>
       
@@ -34,7 +54,10 @@ function Customer_CardsPage({getDashboard}) {
               {/* btn */}
               <div className='flex gap-6 w-full mt-6'>
                 <button
-                  className='bg-primary text-white rounded-3px px-4 py-2 w-[70%] h-14 cursor-pointer
+                  type="button"
+                  disabled={Boolean(acceptingId)}
+                  onClick={() => handleAccept(conf?.booking_id)}
+                  className='bg-primary text-white rounded-3px px-4 py-2 w-[70%] h-14 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed
                   transition-all duration-300 ease-in-out
                   hover:scale-[1.02] hover:shadow-lg hover:brightness-110
                   active:scale-[0.97]'

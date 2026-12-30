@@ -136,3 +136,8 @@ export const OpenBranch = async(emergency_closure) =>{
   const response = await API.post(`/provider/beauty-salons/settings` , payload)
   return response.data
 }
+
+export const acceptBooking = async(id) =>{
+  const response = await API.post(`/provider/beauty-salons/bookings/${id}/accept`)
+  return response.data
+}
