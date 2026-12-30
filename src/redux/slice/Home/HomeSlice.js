@@ -1,4 +1,4 @@
-import { changeStatus, ConfirmDelivery, ConfirmPickUp, getActiveDelivery, getBookingNew, getBookingOngoing, getCompanyDashboard, getconversationsLatestUnseen, getcounters, getDriverSettings, getParcelHome, getPropertiesAnalysis, getPropertiesTop, getProviderRate, getProviderState, gettopThreeBookings, getUpcoming, getWaitlist, setModuleId, updateBookingStatus } from "@/redux/api/Home/HomeApi";
+import { changeStatus, ConfirmDelivery, ConfirmPickUp, getActiveDelivery, getBookingNew, getBookingOngoing, getCompanyDashboard, getconversationsLatestUnseen, getcounters, getDashboard, getDriverSettings, getParcelHome, getPropertiesAnalysis, getPropertiesTop, getProviderRate, getProviderState, gettopThreeBookings, getUpcoming, getWaitlist, setModuleId, updateBookingStatus } from "@/redux/api/Home/HomeApi";
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 
 
@@ -234,6 +234,20 @@ export const getCompanyDashboardThunk = createAsyncThunk('parcel/getCompanyDashb
 ) 
 
 
+/********************** */
+/**salon */
+
+export const getDashboardThunk = createAsyncThunk('home/getDashboard',
+  async(_ , thunkAPI)=>{
+    try{
+      const response = await getDashboard()
+      return response.data
+    }catch (error) {
+      return thunkAPI.rejectWithValue(error.response?.data)
+    }
+  }
+)
+
 const initialState = {
   loading:false,
   error:null,
@@ -253,6 +267,8 @@ const initialState = {
   getParcelHome:null,
   getActiveDelivery:null,
   getCompanyDashboard:null,
+
+  getDashboard:null,
 
 
 
@@ -548,6 +564,20 @@ const homeSlice = createSlice({
         state.error = null;
       })
       .addCase(getCompanyDashboardThunk.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.payload;
+      })
+      //getDashboardThunk
+      .addCase(getDashboardThunk.pending, (state) => {
+        state.loading = true;
+        state.error = null;
+      })
+      .addCase(getDashboardThunk.fulfilled, (state, action) => {
+        state.loading = false;
+        state.getDashboard = action.payload;
+        state.error = null;
+      })
+      .addCase(getDashboardThunk.rejected, (state, action) => {
         state.loading = false;
         state.error = action.payload;
       })

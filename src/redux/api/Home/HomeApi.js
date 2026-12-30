@@ -118,3 +118,10 @@ export const getCompanyDashboard = async () => {
   return response.data
 }
 
+
+/************************************* */
+/**salon */
+export const getDashboard = async()=>{
+  const response = await API.get('/provider/beauty-salons/dashboard')
+  return response.data
+}

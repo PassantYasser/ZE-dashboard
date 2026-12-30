@@ -3,7 +3,7 @@ import { AnimatePresence ,motion } from 'framer-motion';
 import React, { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next';
 
-function TitleOfServicesPage() {
+function TitleOfServicesPage({getDashboard}) {
   const { t } = useTranslation();
 
     const [open, setOpen] = useState(false);
@@ -48,8 +48,8 @@ function TitleOfServicesPage() {
             />
           </div>
           <div>
-            <h1 className='text-[#364152] text-xl font-bold'>فرع برج المملكة الرئيسي</h1>
-            <h3 className='text-[#4B5565] text-lg font-normal'>مركز الصالون • جميع الأنظمة نشطة</h3>
+            <h1 className='text-[#364152] text-xl font-bold'>{getDashboard?.current_branch?.name}</h1>
+            <h3 className='text-[#4B5565] text-lg font-normal'>{getDashboard?.current_branch?.location_label}</h3>
           </div>
 
         </div>
