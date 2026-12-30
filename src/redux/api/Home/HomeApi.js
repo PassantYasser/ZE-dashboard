@@ -141,3 +141,8 @@ export const acceptBooking = async(id) =>{
   const response = await API.post(`/provider/beauty-salons/bookings/${id}/accept`)
   return response.data
 }
+
+export const rejectBooking = async(id) =>{
+  const response = await API.post(`/provider/beauty-salons/bookings/${id}/reject`)
+  return response.data
+}

@@ -3,12 +3,14 @@ import React, { useState } from 'react'
 import { useTranslation } from 'react-i18next';
 import { useDispatch } from 'react-redux';
 import { toast } from 'react-toastify';
-import { acceptBookingThunk, getActivityThunk, getDashboardThunk } from '@/redux/slice/Home/HomeSlice';
+import { acceptBookingThunk, getActivityThunk, getDashboardThunk, rejectBookingThunk } from '@/redux/slice/Home/HomeSlice';
 
 function Customer_CardsPage({getDashboard}) {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const [acceptingId, setAcceptingId] = useState(null);
+  const [rejectId, setRejectId] = useState(null);
+
 
   const handleAccept = async (id) => {
     if (!id || acceptingId) return;
@@ -16,6 +18,21 @@ function Customer_CardsPage({getDashboard}) {
     try {
       await dispatch(acceptBookingThunk(id)).unwrap();
       toast.success(t('Booking accepted successfully'));
+      await dispatch(getDashboardThunk());
+      dispatch(getActivityThunk());
+    } catch (error) {
+      toast.error(error?.message || t('Something went wrong'));
+    } finally {
+      setAcceptingId(null);
+    }
+  };
+
+    const handleReject = async (id) => {
+    if (!id || rejectId) return;
+    setAcceptingId(id);
+    try {
+      await dispatch(rejectBookingThunk(id)).unwrap();
+      toast.success(t('Booking rejected successfully'));
       await dispatch(getDashboardThunk());
       dispatch(getActivityThunk());
     } catch (error) {
@@ -66,6 +83,7 @@ function Customer_CardsPage({getDashboard}) {
                 </button>
 
                 <button
+                  onClick={()=>handleReject(conf.booking_id)}
                   className='border border-[#7F7F7F66] text-[#7F7F7F66] rounded-3px px-4 py-2 w-[30%] h-14 cursor-pointer
                   transition-all duration-300 ease-in-out
                   hover:bg-gray-100 hover:border-gray-400 hover:text-gray-600

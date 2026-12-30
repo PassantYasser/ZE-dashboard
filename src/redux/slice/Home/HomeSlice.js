@@ -1,4 +1,4 @@
-import { acceptBooking, changeStatus, ConfirmDelivery, ConfirmPickUp, getActiveDelivery, getActivity, getBookingNew, getBookingOngoing, getCompanyDashboard, getconversationsLatestUnseen, getcounters, getDashboard, getDriverSettings, getParcelHome, getPropertiesAnalysis, getPropertiesTop, getProviderRate, getProviderState, gettopThreeBookings, getUpcoming, getWaitlist, OpenBranch, setModuleId, updateBookingStatus } from "@/redux/api/Home/HomeApi";
+import { acceptBooking, changeStatus, ConfirmDelivery, ConfirmPickUp, getActiveDelivery, getActivity, getBookingNew, getBookingOngoing, getCompanyDashboard, getconversationsLatestUnseen, getcounters, getDashboard, getDriverSettings, getParcelHome, getPropertiesAnalysis, getPropertiesTop, getProviderRate, getProviderState, gettopThreeBookings, getUpcoming, getWaitlist, OpenBranch, rejectBooking, setModuleId, updateBookingStatus } from "@/redux/api/Home/HomeApi";
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 
 
@@ -274,6 +274,17 @@ export const acceptBookingThunk = createAsyncThunk('home/acceptBooking',
   async(id , thunkAPI)=>{
     try{
       const response = await acceptBooking(id)
+      return response.data
+    }catch (error) {
+      return thunkAPI.rejectWithValue(error.response?.data)
+    }
+  }
+)
+
+export const rejectBookingThunk = createAsyncThunk('home/rejectBooking',
+  async(id , thunkAPI)=>{
+    try{
+      const response = await rejectBooking(id)
       return response.data
     }catch (error) {
       return thunkAPI.rejectWithValue(error.response?.data)
@@ -653,6 +664,19 @@ const homeSlice = createSlice({
         state.error = null;
       })
       .addCase(acceptBookingThunk.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.payload;
+      })
+      //rejectBookingThunk
+      .addCase(rejectBookingThunk.pending, (state) => {
+        state.loading = true;
+        state.error = null;
+      })
+      .addCase(rejectBookingThunk.fulfilled, (state, action) => {
+        state.loading = false;
+        state.error = null;
+      })
+      .addCase(rejectBookingThunk.rejected, (state, action) => {
         state.loading = false;
         state.error = action.payload;
       })
